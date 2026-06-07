@@ -1,0 +1,22 @@
+region:
+  lon_min: 0.0
+  lon_max: 60.0
+  lat_min: -5.0
+  lat_max: -55.0
+
+processing:
+  threshold: 1.0  # Grid points exceeding (zonal average - threshold) will be modified.
+  replacement:
+    mode: "avg_minus_constant"   # Options: "constant", "avg_minus_constant", "value_minus_constant"
+    value: 1.0                 # The constant value to use in the replacement.
+  plot: true
+  num_procs: 1
+
+sst:
+  varname: "sst"  # Optional; default is "sst"
+
+# Optional: if specified, this LSM file will be used for all SST files.
+# If omitted, each SST file is assumed to contain the LSM variable.
+lsm:
+#  file: "era5_sfc_202309221200.netcdf"  # Optional
+  varname: "lsm"       # Optional; default is "lsm"
